@@ -1,0 +1,276 @@
+﻿ @model MenuList
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <title>ElCamino</title>
+
+    <!--Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/fontawesome.css">
+
+    <!--Slick slider css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick-theme.css">
+
+    <!-- Animate icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/animate.css">
+
+    <!-- Themify icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/themify-icons.css">
+
+    <!-- Bootstrap css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/bootstrap.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/color1.css" media="screen" id="color">
+
+</head>
+
+<body>
+
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>Shop</h2>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-controller="User" asp-action="HomePage">Home</a></li>
+
+                        <li class="breadcrumb-item active">Shop</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb End -->
+<!-- section start -->
+
+
+
+<section>
+    <div class="collection-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-slick slick-initialized slick-slider">
+                        <button class="slick-prev slick-arrow" aria-label="Previous" type="button" style="">Previous</button>
+                        <div class="slick-list draggable">
+                            <div class="slick-track" style="opacity: 1; width: 1800px;">
+                                <div class="slick-slide slick-current slick-active" data-slick-index="0" aria-hidden="false" style="width: 450px; position: relative; left: 0px; top: 0px; z-index: 999; opacity: 1;">
+                                    <div>
+                                        <div style="width: 100%; display: inline-block;"><img src="~/UploadsImage/ItemImage/@Model.ItemImage" alt="" class="img-fluid blur-up image_zoom_cls-0 lazyloaded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 rtl-text">
+                    <div class="product-right">
+                        <h2 class="mb-0">@Model.ItemName</h2>
+                        <h5 class="mb-2">by <a href="#">MultiKart</a></h5>
+                        <h4><del>$@Model.Price</del><span>@Model.Sale% off</span></h4>
+                        <h3>$@Model.SalePrice</h3>
+
+
+
+
+                        <!-- كمية المنتج -->
+                        <div class="product-description border-product">
+                            <h6 class="product-title">Quantity</h6>
+                            <div class="qty-box">
+                                <div class="input-group">
+                                    <span class="input-group-prepend">
+                                        <button type="button" class="btn quantity-left-minus" data-type="minus" data-field="" onclick="decreaseQty(this)">
+                                            <i class="ti-angle-left"></i>
+                                        </button>
+                                    </span>
+
+                                    <input type="number" name="quantity" class="form-control input-number" value="1" value="@Model.Qty" min="1"
+                                           data-id="@Model.ItemsId" data-price="@Model.SalePrice"
+                                           onchange="ChangeQty(this)" />
+
+                                    <span class="input-group-prepend">
+                                        <button type="button" class="btn quantity-right-plus" data-type="plus" data-field="" onclick="increaseQty(this)">
+                                            <i class="ti-angle-right"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <!-- أزرار الشراء والعربة -->
+                        <div class="product-buttons d-flex gap-3">
+                            <!-- زر Add to Cart داخل فورم منفصلة -->
+                            <form method="post" asp-controller="Order" asp-action="AddToCart">
+                                <input type="hidden" name="itemId" value="@Model.ItemsId" />
+                                <button type="submit" class="btn btn-solid" style="margin-right:10px;">Add to Cart</button>
+                            </form>
+
+                            <!-- زر Buy Now داخل فورم منفصلة -->
+                            <form method="post" asp-controller="Order" asp-action="BuyNow">
+                                <input type="hidden" name="productId" value="@Model.ItemsId" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-solid">Buy Now</button>
+                            </form>
+                        </div>
+
+                        <div class="border-product">
+                            <h6 class="product-title">product details : </h6>
+                            <p>
+                               
+                            </p>
+                        </div>
+                        <div class="border-product">
+                            <h6 class="product-title">share it</h6>
+                            <div class="product-icon">
+                                <ul class="product-social">
+                                    <li><a href="https://www.facebook.com/profile.php?id=61558646229471"><i class="fa fa-facebook"></i></a></li>
+                                    <li><a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox"><i class="fa fa-google-plus"></i></a></li>
+                                    <li><a href="https://www.linkedin.com/in/hamdy-mohamed-869815321/"><i class="fa fa-linkedin"></i></a></li>
+                                </ul>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="tab-product m-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-lg-12">
+                <ul class="nav nav-tabs nav-material" id="top-tab" role="tablist">
+
+                    <li class="nav-item">
+                        <a class="nav-link active show" id="profile-top-tab" data-toggle="tab" href="#top-profile" role="tab" aria-selected="true">Details</a>
+                        <div class="material-border"></div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="contact-top-tab" data-toggle="tab" href="#top-contact" role="tab" aria-selected="false">Video</a>
+                        <div class="material-border"></div>
+                    </li>
+
+                </ul>
+                <div class="tab-content nav-material" id="top-tabContent">
+
+                    <div class="tab-pane fade active show" id="top-profile" role="tabpanel" aria-labelledby="profile-top-tab">
+                        <p>
+                            
+                        </p>
+
+                    </div>
+                    <div class="tab-pane fade" id="top-contact" role="tabpanel" aria-labelledby="contact-top-tab">
+                        <div class="mt-4 text-center">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/BUWzX78Ye_8" allow="autoplay; encrypted-media" allowfullscreen=""></iframe>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- latest jquery-->
+<script src="~/Detailes-Page/js/jquery-3.3.1.min.js"></script>
+
+<!-- menu js-->
+<script src="~/Detailes-Page/js/menu.js"></script>
+
+<!-- lazyload js-->
+<script src="~/Detailes-Page/js/lazysizes.min.js"></script>
+
+<!-- popper js-->
+<script src="~/Detailes-Page/js/popper.min.js"></script>
+
+<!-- slick js-->
+<script src="~/Detailes-Page/js/slick.js"></script>
+
+<!-- Bootstrap js-->
+<script src="~/Detailes-Page/js/bootstrap.js"></script>
+
+<!-- Bootstrap Notification js-->
+<script src="~/Detailes-Page/js/bootstrap-notify.min.js"></script>
+
+<!-- Zoom js-->
+<script src="~/Detailes-Page/js/jquery.elevatezoom.js"></script>
+
+<!-- Theme js-->
+<script src="~/Detailes-Page/js/script.js"></script>
+
+    <script>
+        function ChangeQty(input) {
+            let id = $(input).data("id");
+            let price = parseFloat($(input).data("price"));
+            let qty = parseInt($(input).val());
+
+            // إذا كانت الكمية غير صالحة، تعيينها إلى 1
+            if (isNaN(qty) || qty <= 0) {
+                qty = 1;
+                $(input).val(qty);
+            }
+
+            // حساب الـ Total لكل منتج
+            let total = price * qty;
+            $(`.totalPrice[data-id='${id}']`).html(`$${total.toFixed(2)}`);
+
+            // تحديث الـ Total لجميع المنتجات
+            let OverAllTotal = 0;
+            $(".totalPrice").each(function () {
+                OverAllTotal += parseFloat($(this).text().replace("$", "")) || 0;
+            });
+
+            // تحديث الـ Total في الـ View
+            $("#OverAllTotal").html(`$${OverAllTotal.toFixed(2)}`);
+
+            // إرسال التحديثات إلى السيرفر عبر AJAX
+            $.ajax({
+                url: '/Order/UpdateCartQuantity',  // تأكد إن الـ URL صحيح
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ productId: id, quantity: qty }),
+                success: function (response) {
+                    console.log("Cart updated successfully");
+                    // تحديث الـ TotalPrice في الـ View بعد التحديث
+                    $("#OverAllTotal").html(`$${response.totalPrice.toFixed(2)}`);
+                },
+                error: function () {
+                    alert("Error updating cart!");
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
+
+

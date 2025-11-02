@@ -1,0 +1,414 @@
+﻿@model RegisterValidation
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Multikart admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities.">
+    <meta name="keywords" content="admin template, Multikart admin template, dashboard template, flat admin template, responsive admin template, web app">
+    <meta name="author" content="pixelstrap">
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <title>Elcamino</title>
+
+    <!-- Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    <!-- Font Awesome-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/fontawesome.css">
+
+    <!-- Flag icon-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/flag-icon.css">
+
+    <!-- Bootstrap css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/bootstrap.css">
+
+    <!-- App css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/admin.css">
+</head>
+<body>
+     
+        <!-- Page Body Start-->
+        <div class="page-body-wrapper">
+
+           
+
+            <div class="page-body">
+
+                <!-- breadcrumb start -->
+                <div class="breadcrumb-section">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="page-title">
+                                    <h2>profile</h2>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a asp-controller="User" asp-action="HomePage">Home</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page">profile</li>
+                                    </ol>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- breadcrumb End -->
+                <!-- Container-fluid starts-->
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xl-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="profile-details text-center">
+                                    <form method="post" enctype="multipart/form-data" asp-controller="Feature" asp-action="UploadProfilePicture">
+                                        <div class="form-group text-center">
+                                            <!-- Hidden input for file upload -->
+                                            <input type="file" class="d-none" id="profilePicture" name="ProfilePicture" accept="image/*" onchange="previewImage(event)">
+
+                                            <!-- Image display that can be clicked to open file dialog -->
+                                            <label for="profilePicture" class="upload-container">
+                                                <div class="profile-picture-container">
+                                                    <img id="profilePreview" src="~/UploadsImage/ItemImage/@Model.ProfilePicture" class="profile-picture">
+                                                    <div class="overlay">
+                                                        <span class="text">Click to upload new profile picture</span>
+                                                    </div>
+                                                </div>
+                                            </label>
+
+                                            <!-- Buttons for file upload and submission -->
+                                            <div class="mt-3">
+                                                <button type="button" class="btn btn-secondary" onclick="document.getElementById('profilePicture').click();">Change Picture</button>
+                                                <button type="submit" class="btn btn-primary">Upload</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+
+                                    <!-- CSS Styling -->
+                                    <style>
+                                        .upload-container {
+                                            position: relative;
+                                            display: inline-block;
+                                            cursor: pointer;
+                                        }
+
+                                        .profile-picture-container {
+                                            position: relative;
+                                            width: 150px;
+                                            height: 150px;
+                                            border-radius: 50%;
+                                            overflow: hidden;
+                                            cursor: pointer;
+                                            transition: transform 0.3s ease-in-out;
+                                        }
+
+                                            .profile-picture-container:hover {
+                                                transform: scale(1.05);
+                                            }
+
+                                        .profile-picture {
+                                            width: 100%;
+                                            height: 100%;
+                                            object-fit: cover;
+                                            border-radius: 50%;
+                                        }
+
+                                        .overlay {
+                                            position: absolute;
+                                            top: 0;
+                                            left: 0;
+                                            width: 100%;
+                                            height: 100%;
+                                            background: rgba(0, 0, 0, 0.6);
+                                            border-radius: 50%;
+                                            display: flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            opacity: .1;
+                                            transition: opacity 0.3s ease-in-out;
+                                        }
+
+                                        .profile-picture-container:hover .overlay {
+                                            opacity: 1;
+                                        }
+
+                                        .text {
+                                            color: #fff;
+                                            font-size: 14px;
+                                            text-align: center;
+                                            font-weight: bold;
+                                        }
+
+                                        .btn-secondary {
+                                            margin-right: 10px;
+                                            padding: 10px 20px;
+                                            font-size: 14px;
+                                        }
+
+                                        .btn-primary {
+                                            padding: 10px 20px;
+                                            font-size: 14px;
+                                        }
+
+
+                                    </style>
+
+                                        <h5 class="f-w-600 mb-0">@Model.UserName</h5>
+
+
+                                        <span>@Model.Email</span>
+                                        <div class="social">
+                                            <div class="form-group btn-showcase">
+                                                <button class="btn social-btn btn-fb d-inline-block"> <i class="fa fa-facebook"></i></button>
+                                                <button class="btn social-btn btn-twitter d-inline-block"><i class="fa fa-google"></i></button>
+                                                <button class="btn social-btn btn-google d-inline-block mr-0"><i class="fa fa-twitter"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="project-status">
+                                        <h5 class="f-w-600">Employee Status</h5>
+                                        <div class="media">
+                                            <div class="media-body"> 
+                                                <h6>Performance<span class="pull-right">80%</span></h6>
+                                                <div class="progress sm-progress-bar">
+                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 90%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="media">
+                                            <div class="media-body">
+                                                <h6>Overtime <span class="pull-right">60%</span></h6>
+                                                <div class="progress sm-progress-bar">
+                                                    <div class="progress-bar bg-secondary" role="progressbar" style="width: 60%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="media">
+                                            <div class="media-body">
+                                                <h6>Leaves taken<span class="pull-right">70%</span></h6>
+                                                <div class="progress sm-progress-bar">
+                                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 70%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-8">
+                            <div class="card tab2-card">
+                                <div class="card-body">
+                                    <ul class="nav nav-tabs nav-material" id="top-tab" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" id="top-profile-tab" data-toggle="tab" href="#top-profile" role="tab" aria-controls="top-profile" aria-selected="true"><i data-feather="user" class="mr-2"></i>Profile</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="contact-top-tab" data-toggle="tab" href="#top-contact" role="tab" aria-controls="top-contact" aria-selected="false"><i data-feather="settings" class="mr-2"></i>Setting</a>
+                                        </li>
+                                    @{
+                                        if (User.IsInRole("Admin"))
+                                        {
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="contact-top-tab" data-toggle="tab" href="#top-contactt" role="tab" aria-controls="top-contactt" aria-selected="false"><i data-feather="user" class="mr-2"></i>Admin</a>
+                                            </li>
+                                        }
+                                    }
+                                    
+                                    </ul>
+                                    <div class="tab-content" id="top-tabContent">
+                                        <div class="tab-pane fade show active" id="top-profile" role="tabpanel" aria-labelledby="top-profile-tab">
+                                            <h5 class="f-w-600">Profile</h5>
+                                            <div class="table-responsive profile-table">
+                                                <table class="table table-responsive">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Your Name:</td>
+                                                            <td>@Model.UserName</td>
+                                                        </tr>
+                                                        
+                                                        <tr>
+                                                            <td>Email:</td>
+                                                            <td>@Model.Email</td>
+                                                        </tr>
+                                                    <tr>
+                                                        <td>Mobile Number:</td>
+                                                        <td>@Model.Phone</td>
+                                                    </tr>
+                                                        <tr>
+                                                            <td>Gender:</td>
+                                                            <td>@Model.Gender</td>
+                                                        </tr>
+                                                        
+                                                        
+                                                        <tr>
+                                                            <td>Country:</td>
+                                                            <td>@Model.Country</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>City:</td>
+                                                            <td>@Model.City</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Address:</td>
+                                                            <td>@Model.Address</td>
+                                                        </tr>
+                                                        </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="top-contact" role="tabpanel" aria-labelledby="contact-top-tab">
+                                            
+                                            <div class="account-setting deactivate-account">
+                                            <h5 class="f-w-600">Privacy Settings</h5>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <label class="d-block" for="edo-ani">
+                                                            <input class="radio_animated" id="edo-ani" type="radio" name="rdo-ani" checked="">
+                                                            I have a privacy concern
+                                                        </label>
+                                                        <label class="d-block" for="edo-ani1">
+                                                            <input class="radio_animated" id="edo-ani1" type="radio" name="rdo-ani">
+                                                            This is temporary
+                                                        </label>
+                                                        <label class="d-block mb-0" for="edo-ani2">
+                                                            <input class="radio_animated" id="edo-ani2" type="radio" name="rdo-ani" checked="">
+                                                            Other
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            <button type="button" class="btn btn-primary">
+                                                <a asp-controller="Feature" asp-action="Edit" asp-route-id="@Model.RegisterId" style="color:aliceblue">
+                                                    Edit-Profile
+                                                </a>
+                                            </button>
+
+                                            
+                                            </div>
+                                        <div class="account-setting deactivate-account">
+                                            <h5 class="f-w-600">Change Password</h5>
+
+                                            <button type="button" class="btn btn-primary">
+                                                <a asp-controller="Feature" asp-action="ChangePassword" style="color:aliceblue">
+                                                    Change-Password
+                                                </a>
+                                            </button>
+                                        </div>
+                                            <div class="account-setting deactivate-account">
+                                                <h5 class="f-w-600">Delete Account</h5>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <label class="d-block" for="edo-ani3">
+                                                            <input class="radio_animated" id="edo-ani3" type="radio" name="rdo-ani1" checked="">
+                                                            No longer usable
+                                                        </label>
+                                                        <label class="d-block" for="edo-ani4">
+                                                            <input class="radio_animated" id="edo-ani4" type="radio" name="rdo-ani1">
+                                                            Want to switch on other account
+                                                        </label>
+                                                        <label class="d-block mb-0" for="edo-ani5">
+                                                            <input class="radio_animated" id="edo-ani5" type="radio" name="rdo-ani1" checked="">
+                                                            Other
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+
+                                            <form method="post" asp-controller="User" asp-action="DeleteAccount" onsubmit="return confirm('Are you sure you want to delete your account?');">
+                                                <button type="submit" class="btn btn-primary">Delete Account</button>
+                                            </form>
+
+                                            </div>
+                                        </div>
+
+
+                                    <div class="tab-pane fade" id="top-contactt" role="tabpanel" aria-labelledby="contact-top-tab">
+
+                                        <div class="account-setting deactivate-account">
+                                            <h5 class="f-w-600">Privacy Settings</h5>
+                                            
+                                            <button type="button" class="btn btn-primary">
+                                                <a asp-controller="Admin" asp-action="Admin" style="color:aliceblue">
+                                                    Dashboard
+                                                </a>
+                                            </button>
+                                        </div>
+                                        
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+                <!-- Container-fluid Ends-->
+
+            </div>
+
+            <!-- footer start-->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 footer-copyright">
+                            <p class="mb-0">Copyright 2019 © Multikart All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="pull-right mb-0">Hand crafted & made with<i class="fa fa-heart"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- footer end-->
+
+        </div>
+
+
+
+    <!-- latest jquery-->
+    <script src="~/Detailes-Page/js/jquery-3.3.1.min.js"></script>
+
+    <!-- Bootstrap js-->
+    <script src="~/Detailes-Page/js/popper.min.js"></script>
+    <script src="~/Detailes-Page/js/bootstrap.js"></script>
+
+    <!-- feather icon js-->
+    <script src="~/Detailes-Page/js/icons/feather-icon/feather.min.js"></script>
+    <script src="~/Detailes-Page/js/icons/feather-icon/feather-icon.js"></script>
+
+    <!-- Sidebar jquery-->
+    <script src="~/Detailes-Page/js/sidebar-menu.js"></script>
+
+    <!--Customizer admin-->
+    <script src="~/Detailes-Page/js/admin-customizer.js"></script>
+
+    <!-- lazyload js-->
+    <script src="~/Detailes-Page/js/lazysizes.min.js"></script>
+
+    <!--right sidebar js-->
+    <script src="~/Detailes-Page/js/chat-menu.js"></script>
+
+    <!--script admin-->
+    <script src="~/Detailes-Page/js/admin-script.js"></script>
+
+    <!-- JavaScript for image preview -->
+    <!-- JavaScript for image preview -->
+                                    <script>
+                                        function previewImage(event) {
+                                            var reader = new FileReader();
+                                            reader.onload = function () {
+                                                var output = document.getElementById('profilePreview');
+                                                output.src = reader.result;
+                                            };
+                                            reader.readAsDataURL(event.target.files[0]);
+                                        }
+                                    </script>
+
+</body>
+</html>
+

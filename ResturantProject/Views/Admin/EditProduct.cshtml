@@ -1,0 +1,461 @@
+﻿@model AdminTemplate
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Multikart admin is super flexible, powerful, clean &amp; modern responsive bootstrap 4 admin template with unlimited possibilities.">
+    <meta name="keywords" content="admin template, Multikart admin template, dashboard template, flat admin template, responsive admin template, web app">
+    <meta name="author" content="pixelstrap">
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <title>Elcamino</title>
+
+    <!-- Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    <!-- Font Awesome-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/fontawesome.css">
+
+    <!-- Flag icon-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/flag-icon.css">
+
+    <!-- Bootstrap css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/bootstrap.css">
+
+    <!-- App css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/admin.css">
+    <style>
+        .cke {
+            visibility: hidden;
+        }</style>
+    <script type="text/javascript" src="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/config.js?t=HBDD"></script>
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/skins/moono-lisa/editor.css?t=HBDD">
+    <script type="text/javascript" src="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/lang/en.js?t=HBDD"></script>
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/plugins/scayt/skins/moono-lisa/scayt.css">
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/plugins/scayt/dialogs/dialog.css">
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/plugins/tableselection/styles/tableselection.css">
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/plugins/wsc/skins/moono-lisa/wsc.css">
+    <link rel="stylesheet" type="text/css" href="file:///F:/C%23%20Basics/ASP.NET/Template/Multikart%20Html%20Theme/Multikart_html/assets/js/editor/ckeditor/plugins/copyformatting/styles/copyformatting.css">
+</head>
+<body class="  pace-done">
+    <div class="pace  pace-inactive">
+        <div class="pace-progress" data-progress-text="100%" data-progress="99" style="transform: translate3d(100%, 0px, 0px);">
+            <div class="pace-progress-inner"></div>
+        </div>
+        <div class="pace-activity"></div>
+    </div>
+
+    <!-- page-wrapper Start-->
+    <div class="page-wrapper">
+
+        <!-- Page Header Start-->
+        <div class="page-main-header">
+            <div class="main-header-right row">
+                <div class="main-header-left d-lg-none">
+                    <div class="logo-wrapper"><a href="index.html"><img class="blur-up lazyloaded" src="~/Detailes-Page/images/dashboard/multikart-logo.png" alt=""></a></div>
+                </div>
+                <div class="mobile-sidebar">
+                    <div class="media-body text-right switch-sm">
+                        <label class="switch"><a href="#"><i id="sidebar-toggle" data-feather="align-left"></i></a></label>
+                    </div>
+                </div>
+                <div class="nav-right col">
+                    <ul class="nav-menus">
+                        <li>
+                            <form class="form-inline search-form">
+                                <div class="form-group">
+                                    <input class="form-control-plaintext" type="search" placeholder="Search.."><span class="d-sm-none mobile-search"><i data-feather="search"></i></span>
+                                </div>
+                            </form>
+                        </li>
+                        <li><a class="text-dark" href="#!" onclick="javascript:toggleFullScreen()"><i data-feather="maximize-2"></i></a></li>
+
+
+
+                        <li class="onhover-dropdown">
+                            <div class="media align-items-center">
+                                <img class="align-self-center pull-right img-50 rounded-circle blur-up lazyloaded" src="~/UploadsImage/ItemImage/@Model.User.ProfilePicture" alt="header-user">
+                                <div class="dotted-animation"><span class="animate-circle"></span><span class="main-circle"></span></div>
+                            </div>
+                            <ul class="profile-dropdown onhover-show-div p-20 profile-dropdown-hover">
+                                <li><a asp-controller="Feature" asp-action="Profile"><i data-feather="user"></i>Edit Profile</a></li>
+                                <li><a asp-controller="User" asp-action="HomePage"><i data-feather="home"></i>Home-Page</a></li>
+                                <li><a asp-controller="User" asp-action="LandingPage"><i data-feather="log-out"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="d-lg-none mobile-toggle pull-right"><i data-feather="more-horizontal"></i></div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header Ends -->
+        <!-- Page Body Start-->
+        <div class="page-body-wrapper">
+
+            <!-- Page Sidebar Start-->
+            <div class="page-sidebar">
+                <div class="main-header-left d-none d-lg-block">
+                    <div class="logo-wrapper"><a href="index.html"><img class="blur-up lazyloaded" src="~/Detailes-Page/images/images (4).jpeg" alt="" style="width:210px" height="100px"></a></div>
+                </div>
+
+                <div class="sidebar custom-scrollbar">
+                    <div class="sidebar-user text-center">
+                        <div>
+                            <img class="img-60 rounded-circle lazyloaded blur-up" src="~/UploadsImage/ItemImage/@Model.User.ProfilePicture" alt="#">
+                        </div>
+                        <h6 class="mt-3 f-14">@Model.Admin.UserName</h6>
+                        <p>General - Manager</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a class="sidebar-header" asp-controller="Admin" asp-action="Admin"><i data-feather="home"></i><span>Dashboard</span></a></li>
+                        <li>
+                            <a class="sidebar-header" href="#">
+                                <i data-feather="box"></i>
+                                <span>Products</span>
+                                <i class="fa fa-angle-right pull-right"></i>
+                            </a>
+                            <ul class="sidebar-submenu">
+
+                                <li><a asp-controller="Admin" asp-action="ProductList"><i class="fa fa-circle"></i>Product List</a></li>
+
+                                <li><a asp-controller="Admin" asp-action="AddProduct"><i class="fa fa-circle"></i>Add Product</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="dollar-sign"></i><span>Sales</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Admin" asp-action="Sales"><i class="fa fa-circle"></i>Orders</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a class="sidebar-header"><i data-feather="user-plus"></i><span>Users</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Admin" asp-action="Users"><i class="fa fa-circle"></i>User List</a></li>
+                            
+                            </ul>
+                        </li>
+
+
+                        <li><a class="sidebar-header" asp-controller="Admin" asp-action="Reports"><i data-feather="bar-chart"></i><span>Reports</span></a></li>
+                        <li>
+                            <a class="sidebar-header" href=""><i data-feather="settings"></i><span>Settings</span><i class="fa fa-angle-right pull-right"></i></a>
+                            <ul class="sidebar-submenu">
+                                <li><a asp-controller="Feature" asp-action="Profile"><i class="fa fa-circle"></i>Profile</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a class="sidebar-header" asp-controller="User" asp-action="LoginPage"><i data-feather="log-in"></i><span>Login</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Page Sidebar Ends-->
+            <!-- Right sidebar Start-->
+            <div class="right-sidebar" id="right_side_bar">
+                <div>
+                    <div class="container p-0">
+                        <div class="modal-header p-l-20 p-r-20">
+                            <div class="col-sm-8 p-0">
+                                <h6 class="modal-title font-weight-bold">FRIEND LIST</h6>
+                            </div>
+                            <div class="col-sm-4 text-right p-0"><i class="mr-2" data-feather="settings"></i></div>
+                        </div>
+                    </div>
+                    <div class="friend-list-search mt-0">
+                        <input type="text" placeholder="search friend"><i class="fa fa-search"></i>
+                    </div>
+                    <div class="p-l-30 p-r-30">
+                        <div class="chat-box">
+                            <div class="people-list friend-list">
+                                <ul class="list">
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/user.png" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Vincent Porter</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/user1.jpg" alt="">
+                                        <div class="status-circle away"></div>
+                                        <div class="about">
+                                            <div class="name">Ain Chavez</div>
+                                            <div class="status"> 28 minutes ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/user2.jpg" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Kori Thomas</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/user3.jpg" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Erica Hughes</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/man.png" alt="">
+                                        <div class="status-circle offline"></div>
+                                        <div class="about">
+                                            <div class="name">Ginger Johnston</div>
+                                            <div class="status"> 2 minutes ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/user5.jpg" alt="">
+                                        <div class="status-circle away"></div>
+                                        <div class="about">
+                                            <div class="name">Prasanth Anand</div>
+                                            <div class="status"> 2 hour ago</div>
+                                        </div>
+                                    </li>
+                                    <li class="clearfix">
+                                        <img class="rounded-circle user-image" src="~/Detailes-Page/images/dashboard/designer.jpg" alt="">
+                                        <div class="status-circle online"></div>
+                                        <div class="about">
+                                            <div class="name">Hileri Jecno</div>
+                                            <div class="status"> Online</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right sidebar Ends-->
+
+            <div class="page-body">
+
+                <!-- Container-fluid starts-->
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="page-header-left">
+                                    <h3>
+                                        Add Products
+                                        <small>Multikart Admin panel</small>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <ol class="breadcrumb pull-right">
+                                    <li class="breadcrumb-item"><a href="index.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></a></li>
+                                    <li class="breadcrumb-item">Physical</li>
+                                    <li class="breadcrumb-item active">Add Product</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Container-fluid Ends-->
+                <!-- Container-fluid starts-->
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Add Product</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row product-adding">
+                                        <div class="col-xl-5">
+                                            
+                                                <input type="hidden" name="id" value="@Model.Product.ItemsId" />
+                                                <div class="add-product">
+                                                    <div class="row">
+                                                        <div class="col-xl-9 xl-50 col-sm-6 col-9">
+                                                            <!-- عرض الصورة الحالية -->
+                                                        <img id="previewImage" src="~/UploadsImage/ItemImage/@Model.Product.ItemImage" alt="Menu Item" class="img-fluid image_zoom_1 blur-up lazyloaded">
+
+                                                        </div>
+                                                        
+                                                    </div>
+                                                    
+                                                </div>
+                                           
+
+                                        </div>
+
+                                        <div class="col-xl-7">
+
+                                            <form asp-action="EditProduct" asp-controller="Admin" method="post" enctype="multipart/form-data" class="needs-validation add-product-form" novalidate="">
+                                                <div class="form">
+                                                    <div class="form-group mb-3 row">
+                                                        <label for="itemName" class="col-xl-3 col-sm-4 mb-0">Product-Name : </label>
+                                                        <input class="form-control col-xl-8 col-sm-7"
+                                                               id="itemName"
+                                                               asp-for="Product.ItemName"
+                                                               type="text"
+                                                               required="">
+                                                        <div class="valid-feedback">Looks good!</div>
+                                                    </div>
+
+                                                    <div class="form">
+                                                        <div class="form-group row">
+                                                            <label for="typeName" class="col-xl-3 col-sm-4 mb-0">Product-Type : </label>
+                                                            <input class="form-control col-xl-8 col-sm-7"
+                                                                   id="typeName"
+                                                                   asp-for="Product.TypeName"
+                                                                   type="text">
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label for="price" class="col-xl-3 col-sm-4 mb-0">Price : </label>
+                                                        <input class="form-control col-xl-8 col-sm-7"
+                                                               id="price"
+                                                               asp-for="Product.Price"
+                                                               type="text"
+                                                               required="">
+                                                        <div class="valid-feedback">Looks good!</div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label for="salePrice" class="col-xl-3 col-sm-4 mb-0">Sale-Price : </label>
+                                                        <input class="form-control col-xl-8 col-sm-7"
+                                                               id="salePrice"
+                                                               asp-for="Product.SalePrice"
+                                                               type="text"
+                                                               required="">
+                                                        <div class="valid-feedback">Looks good!</div>
+                                                    </div>
+
+                                                    <div class="form-group mb-3 row">
+                                                        <label for="sale" class="col-xl-3 col-sm-4 mb-0"> Sale% </label>
+                                                        <input class="form-control col-xl-8 col-sm-7"
+                                                               id="sale"
+                                                               asp-for="Product.Sale"
+                                                               type="text">
+                                                        <div class="valid-feedback">Looks good!</div>
+                                                    </div>
+
+                                                    <!-- Hidden field for ItemId -->
+                                                    <input type="hidden" asp-for="Product.ItemsId" />
+
+                                                    <div class="offset-xl-3 offset-sm-4">
+                                                        <label for="itemImage" class="btn btn-outline-primary btn-sm mb-2" style="margin-right:77px; margin-top:10px;">
+                                                            <i class="fa fa-upload"></i> Select Image
+                                                        </label>
+                                                        <input type="file" id="itemImage" name="ItemImageFile" accept="image/*" onchange="previewImage(event)" style="display: none;">
+                                                        <button type="submit" class="btn btn-primary">Save</button>
+                                                        <a asp-action="ProductList" asp-controller="Admin" class="btn btn-primary">Cancel</a>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Container-fluid Ends-->
+
+            </div>
+
+            <!-- footer start-->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 footer-copyright">
+                            <p class="mb-0">Copyright 2019 © Multikart All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="pull-right mb-0">Hand crafted &amp; made with<i class="fa fa-heart"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- footer end-->
+
+        </div>
+
+    </div>
+
+    <!-- latest jquery-->
+    <script src="~/Detailes-Page/js/jquery-3.3.1.min.js"></script>
+
+    <!-- Bootstrap js-->
+    <script src="~/Detailes-Page/js/popper.min.js"></script>
+    <script src="~/Detailes-Page/js/bootstrap.js"></script>
+
+    <!-- feather icon js-->
+    <script src="~/Detailes-Page/js/icons/feather-icon/feather.min.js"></script>
+    <script src="~/Detailes-Page/js/icons/feather-icon/feather-icon.js"></script>
+
+    <!-- Sidebar jquery-->
+    <script src="~/Detailes-Page/js/sidebar-menu.js"></script>
+
+    <!-- touchspin js-->
+    <script src="~/Detailes-Page/js/touchspin/vendors.min.js"></script>
+    <script src="~/Detailes-Page/js/touchspin/touchspin.js"></script>
+    <script src="~/Detailes-Page/js/touchspin/input-groups.min.js"></script>
+
+    <!-- form validation js-->
+    <script src="~/Detailes-Page/js/dashboard/form-validation-custom.js"></script>
+
+    <!-- ckeditor js-->
+    <script src="~/Detailes-Page/js/editor/ckeditor/ckeditor.js"></script>
+    <script src="~/Detailes-Page/js/editor/ckeditor/styles.js"></script>
+    <script src="~/Detailes-Page/js/editor/ckeditor/adapters/jquery.js"></script>
+    <script src="~/Detailes-Page/js/editor/ckeditor/ckeditor.custom.js"></script>
+
+    <!-- Zoom js-->
+    <script src="~/Detailes-Page/js/jquery.elevatezoom.js"></script>
+    <script src="~/Detailes-Page/js/zoom-scripts.js"></script>
+
+    <!--Customizer admin-->
+    <script src="~/Detailes-Page/js/admin-customizer.js"></script>
+    <div class="btn-light custom-theme">RTL</div>
+
+    <!-- lazyload js-->
+    <script src="~/Detailes-Page/js/lazysizes.min.js"></script>
+
+    <!--right sidebar js-->
+    <script src="~/Detailes-Page/js/chat-menu.js"></script>
+
+    <!--script admin-->
+    <script src="~/Detailes-Page/js/admin-script.js"></script>
+
+    <script>
+        // وظيفة لمعاينة الصورة قبل رفعها
+        function previewImage(event) {
+            const preview = document.getElementById('previewImage');
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+   
+    
+
+
+
+    <div class="zoomContainer" style="-webkit-transform: translateZ(0);position:absolute;left:315px;top:305px;height:457.788px;width:336.938px;"><div class="zoomWindowContainer" style="width: 400px;"><div style="z-index: 999; overflow: hidden; margin-left: 0px; margin-top: 0px; background-position: -323.016px 0px; width: 336.938px; height: 457.788px; float: left; cursor: crosshair; background-repeat: no-repeat; position: absolute; background-image: url(&quot;~/Detailes-Page/images/pro3/1.jpg&quot;); top: 0px; left: 0px; display: none;" class="zoomWindow">&nbsp;</div></div></div>
+    <div class="cke_screen_reader_only cke_copyformatting_notification"><div aria-live="polite"></div></div>
+</body>
+</html>

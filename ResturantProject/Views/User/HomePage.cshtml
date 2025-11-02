@@ -1,0 +1,1084 @@
+﻿@model ResturantProject.Models.VwHomePage
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Elcamino</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="~/ResturantHomePage/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="~/ResturantHomePage/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="~/ResturantHomePage/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="~/ResturantHomePage/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet"> 
+  <link href="~/ResturantHomePage/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet"> 
+
+  <!-- Main CSS File -->
+  <link href="~/ResturantHomePage/assets/css/main.css" rel="stylesheet">
+  <link href="~/ResturantHomePage/assets/css/all.css" rel="stylesheet" />
+    <link href="~/ResturantHomePage/assets/css/all.min.css" rel="stylesheet" />
+
+  <!-- =======================================================
+  * Template Name: Yummy
+    * Template URL: https://youtu.be/H-VCzT-iP7E?si=30OBbtf7LLCbaxUO
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="~/ResturantHomePage/assets/img/logo.png" alt=""> -->
+                <h1 class="sitename">eLCaMiNo</h1>
+        <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home<br></a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#chefs">Chefs</a></li>
+          <li><a href="#gallery">Gallery</a></li> 
+         
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+           
+     <nav id="navmenu" class="navmenu">
+         <ul>
+             <li class="dropdown">
+                 <a href="#">
+                            <span><i class="fa-solid fa-bars" style="font-size: 22px;"></i></span>
+
+                 </a>
+                 <ul class="dropdown-menu">
+                            <li>
+                            <li><a asp-controller="Feature" asp-action="Profile">Profile</a></li>
+                                
+                            
+                            </li>
+                   
+                     
+                    <li><a asp-controller="Feature" asp-action="MyOrders">My Orders</a></li>
+                    <li><a asp-controller="Feature" asp-action="FeedBack" asp-route-id="@Model.regesters.RegisterId">Feedback</a></li>
+                     <li>
+                         
+                    <form asp-action="Logout" method="post">
+                        <button type="submit" style="border:none; background-color:white"><a>LogOut</a></button>
+                    </form>
+                    </li>
+                 </ul>
+             </li>
+         </ul>
+     </nav>
+     
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section light-background">
+
+      <div class="container">
+        <div class="row gy-4 justify-content-center justify-content-lg-between">
+          <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center">
+            <h1 data-aos="fade-up">Enjoy Your Healthy<br>Delicious Food</h1>
+            <p data-aos="fade-up" data-aos-delay="100">We are team of talented designers making websites with Bootstrap</p>
+            <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+                <a href="#book-a-table" class="btn-get-started">Booka a Table</a>
+              <a href="https://youtu.be/H-VCzT-iP7E?si=30OBbtf7LLCbaxUO" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+            <img src="~/ResturantHomePage/assets/img/hero-img.png" class="img-fluid animated" alt="">
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About Us<br></h2>
+        <p><span>Learn More</span> <span class="description-title">About Us</span></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+            <img src="~/ResturantHomePage/assets/img/about.jpg" class="img-fluid mb-4" alt="">
+            <div class="book-a-table">
+              <h3>Book a Table</h3>
+              <p>+20 1102612064</p>
+            </div>
+          </div>
+          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+            <div class="content ps-0 ps-lg-5">
+              <p class="fst-italic">
+                     Welcome to Elcamino!
+              </p>
+              <ul>
+                                <li><i class="bi bi-check-circle-fill"></i> <span>At Elcamino, we believe in creating unforgettable dining experiences.</span></li>
+                                <li><i class="bi bi-check-circle-fill"></i> <span>Our menu is a blend of traditional flavors and modern twists, offering something for everyone. From our signature pizzas to mouth-watering burgers, fresh salads, and savory appetizers, each dish is crafted with care using the finest ingredients.</span></li>
+                <li><i class="bi bi-check-circle-fill"></i> <span>At Elcamino, we take pride in providing exceptional service in a warm, inviting atmosphere. Our dedicated team is here to ensure you have a delightful experience every time you visit.</span></li>
+              </ul>
+              <p>
+                                Thank you for choosing Elcamino. We look forward to serving you!
+              </p>
+
+              <div class="position-relative mt-4">
+                <img src="~/ResturantHomePage/assets/img/about-2.jpg" class="img-fluid" alt="">
+                                <a href="https://youtu.be/xPPLbEFbCAo?si=s6GGo57JlsOmd_iC" class="glightbox pulsating-play-btn"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us section light-background">
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="why-box">
+              <h3>Why Choose Yummy</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
+                Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.
+              </p>
+              <div class="text-center">
+                <a href="#" class="more-btn"><span>Learn More</span> <i class="bi bi-chevron-right"></i></a>
+              </div>
+            </div>
+          </div><!-- End Why Box -->
+
+          <div class="col-lg-8 d-flex align-items-stretch">
+            <div class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+
+              <div class="col-xl-4">
+                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                  <i class="bi bi-clipboard-data"></i>
+                  <h4>Corporis voluptates officia eiusmod</h4>
+                  <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
+                </div>
+              </div><!-- End Icon Box -->
+
+              <div class="col-xl-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                  <i class="bi bi-gem"></i>
+                  <h4>Ullamco laboris ladore lore pan</h4>
+                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+                </div>
+              </div><!-- End Icon Box -->
+
+              <div class="col-xl-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                  <i class="bi bi-inboxes"></i>
+                  <h4>Labore consequatur incidid dolore</h4>
+                  <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
+                </div>
+              </div><!-- End Icon Box -->
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Why Us Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section dark-background">
+
+      <img src="~/ResturantHomePage/assets/img/stats-bg.jpg" alt="" data-aos="fade-in">
+
+      <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Clients</p>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Projects</p>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Hours Of Support</p>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item text-center w-100 h-100">
+              <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Workers</p>
+            </div>
+          </div><!-- End Stats Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h3>Our Menu</h3>
+        <p><span>Check Our</span> <span class="description-title">Yummy Menu</span></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+
+          <li class="nav-item">
+              <a asp-controller="User" asp-action="HomePage"  class="nav-link active show" data-bs-toggle="tab" data-bs-target="#menu-starters">
+              <h4>All Menu</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+          <li class="nav-item">
+              <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Side" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-Side">
+                  <h4>Side Dishes</h4>
+              </a>
+          </li><!-- End tab nav item -->
+
+          <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Pizza" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-breakfast">
+              <h4>Pizza</h4>
+            </a><!-- End tab nav item -->
+
+          </li>
+          <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Burgers" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-lunch">
+              <h4>Burgers</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+          <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Main Dishes" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-dinner">
+              <h4>Chicken</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+
+           <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Main Dishes" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-salads">
+                   <h4>Salads</h4>
+               </a>
+           </li><!-- End tab nav item -->
+
+
+          
+           <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Appetizers" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-apitizars">
+                   <h4>Apitizars</h4>
+               </a>
+           </li><!-- End tab nav item -->
+
+
+
+           <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Soups" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-soups">
+                   <h4>Soups</h4>
+               </a>
+           </li><!-- End tab nav item -->
+
+
+
+           <li class="nav-item">
+                        <a asp-controller="User" asp-action="HomePage" asp-route-typeName="Desserts" class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-Deserts">
+                   <h4>Deserts</h4>
+               </a>
+           </li><!-- End tab nav item -->
+
+        </ul>
+
+        <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
+
+          <div class="tab-pane fade active show" id="menu-starters">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>All Menu</h3>
+            </div>
+
+            <div class="row gy-5">
+                @foreach(var item in Model.lstMenuItems)
+                {
+                    <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+
+                        <h4>@item.ItemName</h4>
+                        <p class="ingredients">
+                            @item.TypeName
+                        </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                        
+                    </div><!-- Menu Item -->
+            
+                }
+                            
+            </div>
+          </div><!-- End Starter Menu Content -->
+
+                    <div class="tab-pane fade" id="menu-Side">
+
+              <div class="tab-header text-center">
+                  <p>Menu</p>
+                  <h3>Side-Dishes</h3>
+              </div>
+
+              <div class="row gy-5">
+                  @foreach (var item in Model.lstRice)
+                  {
+                      <div class="col-lg-4 menu-item">
+                          <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                              <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                          </a>
+
+                          <h4>@item.ItemName</h4>
+                          <p class="ingredients">
+                              @item.TypeName
+                          </p>
+                          <data class="price">$@item.SalePrice</data>
+                          <h3><del class="del" value="69.00">$@item.Price</del></h3>
+
+                      </div>
+
+                                <!-- Menu Item -->
+                            }
+
+                        </div>
+          </div><!-- End Starter Menu Content -->
+
+          <div class="tab-pane fade" id="menu-breakfast">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Pizza</h3>
+            </div>
+
+            <div class="row gy-5">
+              
+              
+               @foreach(var item in Model.lstPizza)
+               {
+                   <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+                        <h4>@item.ItemName</h4>
+                       <p class="ingredients">
+                           @item.TypeName
+                       </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                   </div>
+
+                                    <!-- Menu Item -->
+               }
+                            
+                           
+
+            </div>
+          </div><!-- End Breakfast Menu Content -->
+
+          <div class="tab-pane fade" id="menu-lunch">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+                            <h3>Burgers</h3>
+            </div>
+
+            <div class="row gy-5">
+                @foreach(var item in Model.lstBurgers)
+                {
+                    <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+
+                        <h4>@item.ItemName</h4>
+                        <p class="ingredients">
+                            @item.TypeName
+                        </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                    </div>
+
+                    <!-- Menu Item -->
+                }
+
+              
+
+              
+
+            </div>
+          </div><!-- End Lunch Menu Content -->
+
+          <div class="tab-pane fade" id="menu-dinner">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Chicken</h3>
+            </div>
+
+            <div class="row gy-5">
+              @foreach(var item in Model.lstChicken)
+              {
+                  <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+
+                                    <h4>@item.ItemName</h4>
+                      <p class="ingredients">
+                          @item.TypeName
+                      </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                  </div>
+
+                  <!-- Menu Item -->
+              }
+
+              
+
+              <
+
+            </div>
+          </div><!-- End Dinner Menu Content -->
+
+           <div class="tab-pane fade" id="menu-apitizars">
+
+                        <div class="tab-header text-center">
+                            <p>Menu</p>
+                            <h3>Apitizers</h3>
+                        </div>
+
+                        <div class="row gy-5">
+
+                            @foreach (var item in Model.lstApitizars)
+                            {
+                                <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+
+                                    <h4>@item.ItemName</h4>
+                                    <p class="ingredients">
+                                        @item.TypeName
+                                    </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                                </div>
+
+                                <!-- Menu Item -->
+                            }
+
+                        </div>
+                    </div><!-- End Dinner Menu Content -->
+
+           <div class="tab-pane fade" id="menu-salads">
+
+                        <div class="tab-header text-center">
+                            <p>Menu</p>
+                            <h3>Salads</h3>
+                        </div>
+
+                        <div class="row gy-5">
+
+                            @foreach (var item in Model.lstSalads)
+                            {
+                                <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+                                    <h4>@item.ItemName</h4>
+                                    <p class="ingredients">
+                                        @item.TypeName
+                                    </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                                </div>
+
+                                <!-- Menu Item -->
+                            }
+
+                        </div>
+                    </div><!-- End Dinner Menu Content -->
+
+            <div class="tab-pane fade" id="menu-soups">
+
+                        <div class="tab-header text-center">
+                            <p>Menu</p>
+                            <h3>Soups</h3>
+                        </div>
+
+                        <div class="row gy-5">
+
+                            @foreach (var item in Model.lstSoups)
+                            {
+                                <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId" >
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+                                    <h4>@item.ItemName</h4>
+                                    <p class="ingredients">
+                                        @item.TypeName
+                                    </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                                </div>
+
+                                <!-- Menu Item -->
+                            }
+
+                        </div>
+                    </div><!-- End Dinner Menu Content -->
+
+            <div class="tab-pane fade" id="menu-Deserts">
+
+                        <div class="tab-header text-center">
+                            <p>Menu</p>
+                            <h3>Deserts</h3>
+                        </div>
+
+                        <div class="row gy-5">
+
+                            @foreach (var item in Model.lstDesrets)
+                            {
+                                <div class="col-lg-4 menu-item">
+                                    <a asp-controller="User" asp-action="AddCart" asp-route-Id="@item.ItemsId">
+                                        <img src="~/UploadsImage/ItemImage/@item.ItemImage" class="menu-img img-fluid" alt="Item Image" />
+                                    </a>
+                                    <h4>@item.ItemName</h4>
+                                    <p class="ingredients">
+                                        @item.TypeName
+                                    </p>
+                                    <data class="price">$@item.SalePrice</data>
+                                    <h3><del class="del" value="69.00">$@item.Price</del></h3>
+                                </div>
+
+                                <!-- Menu Item -->
+                            }
+
+                        </div>
+                    </div><!-- End Dinner Menu Content -->
+
+
+
+        </div>
+
+      </div>
+
+    </section><!-- /Menu Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>TESTIMONIALS</h2>
+        <p>What Are They <span class="description-title">Saying About Us</span></p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Saul Goodman</h3>
+                      <h4>Ceo &amp; Founder</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="~/ResturantHomePage/assets/img/testimonials/testimonials-1.jpg" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Sara Wilsson</h3>
+                      <h4>Designer</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="~/ResturantHomePage/assets/img/testimonials/testimonials-2.jpg" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Jena Karlis</h3>
+                      <h4>Store Owner</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="~/ResturantHomePage/assets/img/testimonials/testimonials-3.jpg" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>John Larson</h3>
+                      <h4>Entrepreneur</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src="~/ResturantHomePage/assets/img/testimonials/testimonials-4.jpg" class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Events Section -->
+    <section id="events" class="events section">
+
+      <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 40
+                },
+                "1200": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 1
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide event-item d-flex flex-column justify-content-end" style="background-image: url(/ResturantHomePage/assets/img/events-1.jpg)">
+              <h3>Custom Parties</h3>
+              <div class="price align-self-start">$99</div>
+              <p class="description">
+                Quo corporis voluptas ea ad. Consectetur inventore sapiente ipsum voluptas eos omnis facere. Enim facilis veritatis id est rem repudiandae nulla expedita quas.
+              </p>
+            </div><!-- End Event item -->
+
+            <div class="swiper-slide event-item d-flex flex-column justify-content-end" style="background-image: url(/ResturantHomePage/assets/img/events-2.jpg)">
+              <h3>Private Parties</h3>
+              <div class="price align-self-start">$289</div>
+              <p class="description">
+                In delectus sint qui et enim. Et ab repudiandae inventore quaerat doloribus. Facere nemo vero est ut dolores ea assumenda et. Delectus saepe accusamus aspernatur.
+              </p>
+            </div><!-- End Event item -->
+
+            <div class="swiper-slide event-item d-flex flex-column justify-content-end" style="background-image: url(/ResturantHomePage/assets/img/events-3.jpg)">
+              <h3>Birthday Parties</h3>
+              <div class="price align-self-start">$499</div>
+              <p class="description">
+                Laborum aperiam atque omnis minus omnis est qui assumenda quos. Quis id sit quibusdam. Esse quisquam ducimus officia ipsum ut quibusdam maxime. Non enim perspiciatis.
+              </p>
+            </div><!-- End Event item -->
+
+            <div class="swiper-slide event-item d-flex flex-column justify-content-end" style="background-image: url(/ResturantHomePage/assets/img/events-4.jpg)">
+              <h3>Wedding Parties</h3>
+              <div class="price align-self-start">$899</div>
+              <p class="description">
+                Laborum aperiam atque omnis minus omnis est qui assumenda quos. Quis id sit quibusdam. Esse quisquam ducimus officia ipsum ut quibusdam maxime. Non enim perspiciatis.
+              </p>
+            </div><!-- End Event item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Events Section -->
+
+    <!-- Chefs Section -->
+    <section id="chefs" class="chefs section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>chefs</h2>
+        <p><span>Our</span> <span class="description-title">Proffesional Chefs<br></span></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-member">
+              <div class="member-img">
+                <img src="~/ResturantHomePage/assets/img/chefs/chefs-1.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter-x"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Walter White</h4>
+                <span>Master Chef</span>
+                <p>Velit aut quia fugit et et. Dolorum ea voluptate vel tempore tenetur ipsa quae aut. Ipsum exercitationem iure minima enim corporis et voluptate.</p>
+              </div>
+            </div>
+          </div><!-- End Chef Team Member -->
+
+          <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="team-member">
+              <div class="member-img">
+                <img src="~/ResturantHomePage/assets/img/chefs/chefs-2.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter-x"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Sarah Jhonson</h4>
+                <span>Patissier</span>
+                <p>Quo esse repellendus quia id. Est eum et accusantium pariatur fugit nihil minima suscipit corporis. Voluptate sed quas reiciendis animi neque sapiente.</p>
+              </div>
+            </div>
+          </div><!-- End Chef Team Member -->
+
+          <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+            <div class="team-member">
+              <div class="member-img">
+                <img src="~/ResturantHomePage/assets/img/chefs/chefs-3.jpg" class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter-x"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>William Anderson</h4>
+                <span>Cook</span>
+                <p>Vero omnis enim consequatur. Voluptas consectetur unde qui molestiae deserunt. Voluptates enim aut architecto porro aspernatur molestiae modi.</p>
+              </div>
+            </div>
+          </div><!-- End Chef Team Member -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Chefs Section -->
+
+   
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Gallery</h2>
+        <p><span>Check</span> <span class="description-title">Our Gallery</span></p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "centeredSlides": true,
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 0
+                },
+                "768": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 20
+                },
+                "1200": {
+                  "slidesPerView": 5,
+                  "spaceBetween": 20
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-1.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-1.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-2.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-2.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-3.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-3.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-4.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-4.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-5.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-5.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-6.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-6.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-7.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-7.jpg" class="img-fluid" alt=""></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="images-gallery" href="~/ResturantHomePage/assets/img/gallery/gallery-8.jpg"><img src="~/ResturantHomePage/assets/img/gallery/gallery-8.jpg" class="img-fluid" alt=""></a></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+
+    </section><!-- /Gallery Section -->
+       
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-lg-3 col-md-6 d-flex">
+          <i class="bi bi-geo-alt icon"></i>
+          <div class="address">
+            <h4>Address</h4>
+            <p>Egypt</p>
+            <p>Cairo, Downtown</p>
+            <p></p>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 d-flex">
+          <i class="bi bi-telephone icon"></i>
+          <div>
+            <h4>Contact</h4>
+            <p>
+              <strong>Phone:</strong> <span>+20 1102612064</span><br>
+                            <strong>Email:</strong> <span>hamdymohamed2651@gmail.com</span><br>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 d-flex">
+          <i class="bi bi-clock icon"></i>
+          <div>
+            <h4>Opening Hours</h4>
+            <p>
+              <strong>Mon-Sat:</strong> <span>10AM - 12PM</span><br>
+              <strong>Sunday</strong>: <span>Closed</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Follow Us</h4>
+                    <div class="social-links d-flex">
+                        <a href="https://github.com/HamdyMohamed4" class="github"><i class="bi bi-github"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=61558646229471" class="facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://web.whatsapp.com/" class="whatsapp"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/in/hamdy-mohamed-869815321/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+                    </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">ELCAMINO</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+                Designed by <a href="https://www.linkedin.com/in/hamdy-mohamed-869815321/">Hamdy Mohamed</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="~/ResturantHomePage/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="~/ResturantHomePage/assets/vendor/php-email-form/validate.js"></script>
+  <script src="~/ResturantHomePage/assets/vendor/aos/aos.js"></script>
+  <script src="~/ResturantHomePage/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="~/ResturantHomePage/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="~/ResturantHomePage/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="~/ResturantHomePage/assets/js/main.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var scrollTo = "@ViewBag.ScrollTo";
+            if (scrollTo) {
+                var element = document.getElementById(scrollTo);
+                if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+        });
+
+        // Handle click events for dropdowns
+        document.querySelectorAll('.navmenu .dropdown > a').forEach(item => {
+            item.addEventListener('click', event => {
+                event.preventDefault(); // Prevent default link behavior
+                const dropdownMenu = item.nextElementSibling;
+
+                // Toggle the dropdown menu
+                if (dropdownMenu) {
+                    dropdownMenu.classList.toggle('active');
+                }
+            });
+        });
+
+    </script>
+   
+
+    
+
+</body>
+
+</html>

@@ -1,0 +1,258 @@
+﻿@model VwHomePage
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <title>Elcamino</title>
+    
+    <!--Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/fontawesome.css">
+
+    <!--Slick slider css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick-theme.css">
+
+    <!-- Animate icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/animate.css">
+
+    <!-- Themify icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/themify-icons.css">
+
+    <!-- Bootstrap css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/bootstrap.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/color1.css" media="screen" id="color">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .header img .img1 {
+                width: 100px;
+            }
+
+            .header img .img2 {
+                width: 60px;
+            }
+
+
+
+
+
+        .title {
+            font-size: 24px;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .order-details {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+            .order-details th,
+            .order-details td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .order-details th {
+                background-color: #f8f8f8;
+                font-size: 18px;
+            }
+
+            .order-details td img {
+                border-radius: 8px;
+                width: 70px;
+            }
+
+        .total-price {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            padding-right: 30px;
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .social-icons img {
+            margin: 0 10px;
+            width: 30px;
+            transition: transform 0.3s;
+        }
+
+            .social-icons img:hover {
+                transform: scale(1.1);
+            }
+
+        .address-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+            .address-section div {
+                width: 48%;
+            }
+
+            .address-section h5 {
+                font-size: 16px;
+                color: #333;
+                margin-bottom: 10px;
+            }
+
+            .address-section p {
+                font-size: 14px;
+                color: #777;
+            }
+
+        .unsubscribe {
+            font-size: 12px;
+            color: #777;
+            margin-top: 20px;
+        }
+
+            .unsubscribe a {
+                color: #007bff;
+                text-decoration: none;
+            }
+
+                .unsubscribe a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+
+<body>
+    
+    <div class="container">
+        <!-- breadcrumb start -->
+        <div class="breadcrumb-section" style="background-color:white; " >
+            <div class="container" style="box-shadow:none; border:none">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="page-title">
+                            <h2>Cart</h2>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a asp-controller="User" asp-action="HomePage" asp-route-scrollTo="menu">Home</a></li>
+
+                                <li class="breadcrumb-item active">Cart</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- breadcrumb End -->
+        <div class="header">
+            <img class="img1" src="~/Detailes-Page/images/email-temp/delivery.png" alt="Multikart Logo">
+
+            <h1 class="title">Thank You for Your Order!</h1>
+            <p class="subtitle">Your payment has been successfully processed and your order is on the way.</p>
+        </div>
+        <div class="header">
+            <img class="img2" src="~/Detailes-Page/images/email-temp/success.png" alt="">
+        </div>
+
+        <div class="order-details-section">
+            <h2 class="title">Order Details</h2>
+            <table class="order-details">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Order</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.lstOrders)
+                    {
+                        <tr>
+                            <td>@item.TypeName</td>
+                            <td>@item.ItemName</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.Price</td>
+                        </tr>
+                    }
+                    <tr>
+                        <td colspan="3" class="total-price">Total Paid:</td>
+                        <td class="total-price">$@Model.TotalPrice</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="address-section">
+            <div>
+                <h5>Delivery Address</h5>
+                <p>268 Cambridge Lane, New Albany, IN 47150</p>
+            </div>
+            <div>
+                <h5>Shipping Address</h5>
+                <p>268 Cambridge Lane, New Albany, IN 47150</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h4 class="title">Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/facebook.png" alt="Facebook"></a>
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/youtube.png" alt="YouTube"></a>
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/twitter.png" alt="Twitter"></a>
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/gplus.png" alt="Google Plus"></a>
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/linkedin.png" alt="LinkedIn"></a>
+                <a href="#"><img src="~/Detailes-Page/images/email-temp/pinterest.png" alt="Pinterest"></a>
+            </div>
+            <div class="unsubscribe">
+                <p>Want to change how you receive these emails? <a href="#">Unsubscribe</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+

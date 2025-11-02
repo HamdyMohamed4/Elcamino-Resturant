@@ -1,0 +1,102 @@
+﻿@model RegisterValidation
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Elcamino</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="~/Login-Register-Page/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="~/Login-Register-Page/vendors/css/vendor.bundle.base.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <!-- endinject -->
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="~/Login-Register-Page/css/demo_3/style.css">
+    <!-- End layout styles -->
+    <link rel="shortcut icon" href="~/Login-Register-Page/images/favicon.png" />
+    <link href="~/Login-Register-Page/css/Logo.css" rel="stylesheet" />
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="brand-logo">
+            <h1 class="text-gradient">elCaMiNo</h1>
+        </div>
+        <h4 class="text-center mt-3">New here?</h4>
+        <h6 class="text-center mb-4 text-muted">Signing up is easy. It only takes a few steps.</h6>
+        <form method="post" enctype="multipart/form-data" asp-controller="User" asp-action="RegisterPage" role="form">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        
+
+            <!-- Username Field -->
+            <div class="form-group mb-3">
+                <input type="text" class="form-control form-control-lg" asp-for="UserName" placeholder="Username">
+                <span asp-validation-for="UserName" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group mb-3">
+                <input type="email" class="form-control form-control-lg" asp-for="Email" placeholder="Email">
+                <span asp-validation-for="Email" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <!-- Phone Field -->
+            <div class="form-group mb-3">
+                <input type="text" class="form-control form-control-lg" asp-for="Phone" placeholder="Phone">
+                <span asp-validation-for="Phone" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group mb-3">
+                <input type="password" class="form-control form-control-lg" asp-for="Password" placeholder="Password">
+                <span asp-validation-for="Password" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group mb-3">
+                <input type="password" class="form-control form-control-lg" asp-for="ConfirmPassword" placeholder="Confirm Password">
+                <span asp-validation-for="ConfirmPassword" class="text-danger" style="font-size: 0.8rem;"></span>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input" name="TermsAccepted" id="terms">
+                <label class="form-check-label text-muted" for="terms">I agree to all Terms & Conditions</label>
+            </div>
+
+            <!-- Register Button -->
+            <div class="mt-3">
+                <button type="submit" class="btn-gradient">Sign Up</button>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center mt-4">
+                <p class="text-muted">Already have an account? <a href="/User/LoginPage" class="auth-link">Login</a></p>
+            </div>
+        </form>
+
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="~/Login-Register-Page/vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="~/Login-Register-Page/js/off-canvas.js"></script>
+    <script src="~/Login-Register-Page/js/hoverable-collapse.js"></script>
+    <script src="~/Login-Register-Page/js/misc.js"></script>
+    <script src="~/Login-Register-Page/js/settings.js"></script>
+    <script src="~/Login-Register-Page/js/todolist.js"></script>
+    <script src="~/Login-Register-Page/js/jquery.cookie.js"></script>
+    <!-- endinject -->
+</body>
+</html>

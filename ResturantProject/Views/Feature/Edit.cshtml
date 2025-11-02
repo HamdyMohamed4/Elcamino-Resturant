@@ -1,0 +1,323 @@
+﻿@model RegisterValidation
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="multikart">
+    <meta name="keywords" content="multikart">
+    <meta name="author" content="multikart">
+    <link rel="icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/Detailes-Page/images/E.jpg" type="image/x-icon">
+    <title>Elcamino</title>
+
+    <!--Google font-->
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/fontawesome.css">
+
+    <!--Slick slider css-->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick.css">
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/slick-theme.css">
+
+    <!-- Animate icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/animate.css">
+
+    <!-- Themify icon -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/themify-icons.css">
+
+    <!-- Bootstrap css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/bootstrap.css">
+
+    <!-- Theme css -->
+    <link rel="stylesheet" type="text/css" href="~/Detailes-Page/css/color1.css" media="screen" id="color">
+
+
+</head>
+
+<body>
+
+
+
+    <!-- breadcrumb start -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="page-title">
+                        <h2>profile</h2>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a asp-controller="User" asp-action="HomePage">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Privacy Settings</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- breadcrumb End -->
+    <!-- personal deatail section start -->
+    <section class="contact-page register-page">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3>PERSONAL DETAIL</h3>
+                    <!-- Display success or error messages -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                    <form asp-controller="Feature" asp-action="Edit" method="post" role="form" class="theme-form">
+                        <!-- إرسال RegisterId بشكل مخفي -->
+                        
+
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <label asp-for="UserName"></label>
+                                <input asp-for="UserName" class="form-control" id="name" />
+                            </div>
+
+                            
+                            
+
+                            <div class="col-md-6">
+                                <label asp-for="Gender"></label>
+                                <select asp-for="Gender" class="form-control">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Phone"></label>
+                                <input asp-for="Phone" class="form-control" id="phone" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Country"></label>
+                                <select asp-for="Country" class="form-control" id="country">
+                                    <optgroup label="الدول العربية">
+                                        <option value="Egypt">Egypt</option>
+                                        <option value="Saudi Arabia">Saudi Arabia</option>
+                                        <option value="United Arab Emirates">United Arab Emirates</option>
+                                        <option value="Jordan">Jordan</option>
+                                        <option value="Lebanon">Lebanon</option>
+                                        <option value="Morocco">Morocco</option>
+                                        <option value="Algeria">Algeria</option>
+                                        <option value="Tunisia">Tunisia</option>
+                                        <option value="Iraq">Iraq</option>
+                                        <option value="Kuwait">Kuwait</option>
+                                        <option value="Oman">Oman</option>
+                                        <option value="Bahrain">Bahrain</option>
+                                        <option value="Qatar">Qatar</option>
+                                        <option value="Sudan">Sudan</option>
+                                        <option value="Libya">Libya</option>
+                                        <option value="Yemen">Yemen</option>
+                                        <option value="Syria">Syria</option>
+                                        <option value="Palestine">Palestine</option>
+                                    </optgroup>
+                                    <optgroup label="الدول الأجنبية">
+                                        <option value="United States">United States</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="France">France</option>
+                                        <option value="Italy">Italy</option>
+                                        <option value="Spain">Spain</option>
+                                        <option value="Russia">Russia</option>
+                                        <option value="China">China</option>
+                                        <option value="Japan">Japan</option>
+                                        <option value="South Korea">South Korea</option>
+                                        <option value="Australia">Australia</option>
+                                        <option value="New Zealand">New Zealand</option>
+                                        <option value="Brazil">Brazil</option>
+                                        <option value="Argentina">Argentina</option>
+                                        <option value="Mexico">Mexico</option>
+                                        <option value="South Africa">South Africa</option>
+                                        <option value="India">India</option>
+                                        <option value="Turkey">Turkey</option>
+                                    </optgroup>
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Address"></label>
+                                <input asp-for="Address" class="form-control" id="name" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="City"></label>
+                                <select asp-for="City" class="form-control" id="city">
+                                    <optgroup label="Cities in Egypt">
+                                        <option value="Cairo">Cairo</option>
+                                        <option value="Alexandria">Alexandria</option>
+                                        <option value="Giza">Giza</option>
+                                        <option value="Shubra El Kheima">Shubra El Kheima</option>
+                                        <option value="Port Said">Port Said</option>
+                                        <option value="Suez">Suez</option>
+                                        <option value="Mansoura">Mansoura</option>
+                                        <option value="Tanta">Tanta</option>
+                                        <option value="Ismailia">Ismailia</option>
+                                        <option value="Faiyum">Faiyum</option>
+                                        <option value="Zagazig">Zagazig</option>
+                                        <option value="Asyut">Asyut</option>
+                                        <option value="Aswan">Aswan</option>
+                                        <option value="Luxor">Luxor</option>
+                                        <option value="Qena">Qena</option>
+                                        <option value="Beni Suef">Beni Suef</option>
+                                        <option value="Minya">Minya</option>
+                                        <option value="Damietta">Damietta</option>
+                                        <option value="Sohag">Sohag</option>
+                                        <option value="Hurghada">Hurghada</option>
+                                        <option value="Sharm El Sheikh">Sharm El Sheikh</option>
+                                        <option value="Damanhur">Damanhur</option>
+                                        <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                                        <option value="Banha">Banha</option>
+                                        <option value="Arish">Arish</option>
+                                        <option value="Matruh">Marsa Matruh</option>
+                                        <option value="Qalyub">Qalyub</option>
+                                        <option value="El Mahalla El Kubra">El Mahalla El Kubra</option>
+                                        <option value="New Valley">New Valley</option>
+                                        <option value="Ras Ghareb">Ras Ghareb</option>
+                                        <option value="Safaga">Safaga</option>
+                                        <option value="El Quseir">El Quseir</option>
+                                        <option value="Abu Simbel">Abu Simbel</option>
+                                        <option value="Sheikh Zuweid">Sheikh Zuweid</option>
+                                        <option value="Beni Mazar">Beni Mazar</option>
+                                        <option value="Mallawi">Mallawi</option>
+                                        <option value="Samalut">Samalut</option>
+                                        <option value="Edfu">Edfu</option>
+                                        <option value="Kom Ombo">Kom Ombo</option>
+                                        <option value="Abu Kabir">Abu Kabir</option>
+                                        <option value="Belqas">Belqas</option>
+                                        <option value="Itay El Baroud">Itay El Baroud</option>
+                                        <option value="Desouk">Desouk</option>
+                                        <option value="El Gouna">El Gouna</option>
+                                        <option value="El Tor">El Tor</option>
+                                        <option value="Nakhl">Nakhl</option>
+                                        <option value="Qasr El Farafra">Qasr El Farafra</option>
+                                        <option value="Kharga">Kharga</option>
+                                        <option value="Baris">Baris</option>
+                                        <option value="El Dabaa">El Dabaa</option>
+                                        <option value="Siwa">Siwa</option>
+                                        <option value="Borg El Arab">Borg El Arab</option>
+                                        <option value="6th of October City">6th of October City</option>
+                                        <option value="Obour City">Obour City</option>
+                                        <option value="New Cairo">New Cairo</option>
+                                        <option value="New Damietta">New Damietta</option>
+                                        <option value="Badr City">Badr City</option>
+                                        <option value="Sadat City">Sadat City</option>
+                                        <option value="El Shorouk">El Shorouk</option>
+                                        <option value="Riyadh">Riyadh</option>
+                                        <option value="Jeddah">Jeddah</option>
+                                        <option value="Mecca">Mecca</option>
+                                        <option value="Medina">Medina</option>
+                                        <option value="Dammam">Dammam</option>
+                                        <option value="Doha">Doha</option>
+                                        <option value="Al Rayyan">Al Rayyan</option>
+                                        <option value="Dubai">Dubai</option>
+                                        <option value="Abu Dhabi">Abu Dhabi</option>
+                                        <option value="Sharjah">Sharjah</option>
+                                        <option value="Manama">Manama</option>
+                                        <option value="Muscat">Muscat</option>
+                                        <option value="Salalah">Salalah</option>
+                                        <option value="Kuwait City">Kuwait City</option>
+                                        <option value="Amman">Amman</option>
+                                        <option value="Zarqa">Zarqa</option>
+                                        <option value="Irbid">Irbid</option>
+                                        <option value="Beirut">Beirut</option>
+                                        <option value="Tripoli">Tripoli (Lebanon)</option>
+                                        <option value="Sidon">Sidon</option>
+                                        <option value="Baghdad">Baghdad</option>
+                                        <option value="Basra">Basra</option>
+                                        <option value="Erbil">Erbil</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+
+
+
+                            
+
+                            <input asp-for="Email" type="hidden" />
+
+                            <div class="col-md-12">
+                                <button class="btn btn-sm btn-solid" type="submit">Save Settings</button>
+                            </div>
+                        </div>
+                    </form>
+                    <!-- Display ModelState errors -->
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section ends -->
+    <!-- address section start -->
+    <!-- Section ends -->
+    <!-- tap to top -->
+    <div class="tap-top">
+        <div>
+            <i class="fa fa-angle-double-up"></i>
+        </div>
+    </div>
+    <!-- tap to top End -->
+    <!-- latest jquery-->
+    <script src="~/Detailes-Page/js/jquery-3.3.1.min.js"></script>
+
+    <!-- menu js-->
+    <script src="~/Detailes-Page/js/menu.js"></script>
+
+    <!-- lazyload js-->
+    <script src="~/Detailes-Page/js/lazysizes.min.js"></script>
+
+    <!-- popper js-->
+    <script src="~/Detailes-Page/js/popper.min.js"></script>
+
+    <!-- slick js-->
+    <script src="~/Detailes-Page/js/slick.js"></script>
+
+    <!-- Bootstrap js-->
+    <script src="~/Detailes-Page/js/bootstrap.js"></script>
+
+    <!-- Bootstrap Notification js-->
+    <script src="~/Detailes-Page/js/bootstrap-notify.min.js"></script>
+
+    <!-- Theme js-->
+    <script src="~/Detailes-Page/js/script.js"></script>
+
+    <script>
+        function openSearch() {
+            document.getElementById("search-overlay").style.display = "block";
+        }
+
+        function closeSearch() {
+            document.getElementById("search-overlay").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

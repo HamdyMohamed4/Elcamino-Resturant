@@ -1,0 +1,147 @@
+﻿body {
+    text-align: center;
+    margin: 0 auto;
+    width: 650px;
+    font-family: 'Open Sans', sans-serif;
+    background-color: #e2e2e2;
+    display: block;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    display: inline-block;
+    text-decoration: unset;
+}
+
+
+
+p {
+    margin: 15px 0;
+}
+
+h5 {
+    color: #444;
+    text-align: left;
+    font-weight: 400;
+}
+
+.text-center {
+    text-align: center
+}
+
+.main-bg-light {
+    background-color: #fafafa;
+}
+
+.title {
+    color: #444444;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 0;
+    text-transform: uppercase;
+    display: inline-block;
+    line-height: 1;
+}
+
+table {
+    margin-top: 30px
+}
+
+    table.top-0 {
+        margin-top: 0;
+    }
+
+    table.order-detail,
+    .order-detail th,
+    .order-detail td {
+        border: 1px solid #ddd;
+        border-collapse: collapse;
+    }
+
+.order-detail th {
+    font-size: 16px;
+    padding: 15px;
+    text-align: center;
+}
+
+.footer-social-icon tr td img {
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+
+/* تصميم الـ Breadcrumb */
+
+.breadcrumb-section {
+    background-color: #f8f9fa; /* خلفية فاتحة */
+    padding: 20px 0;
+    border-bottom: 2px solid #e0e0e0; /* إضافة خط سفلي */
+}
+
+.breadcrumb-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    text-transform: capitalize; /* تحويل النص لأحرف كبيرة في بداية الكلمة */
+}
+
+.theme-breadcrumb {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end; /* محاذاة breadcrumb لليمين */
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.breadcrumb {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumb-item {
+    position: relative;
+    margin-right: 10px;
+}
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: '>';
+        position: absolute;
+        left: -15px;
+        top: 0;
+        color: #aaa;
+    }
+
+.breadcrumb-link {
+    color: #007bff; /* اللون الأزرق الزاهي */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+    .breadcrumb-link:hover {
+        color: #0056b3; /* اللون الأزرق الغامق عند التمرير */
+        text-decoration: underline; /* إضافة خط تحت النص عند التمرير */
+    }
+
+/* إضافة تأثيرات عند التمرير على breadcrumb */
+.breadcrumb-item:hover {
+    color: #007bff;
+    cursor: pointer;
+}
+
+/* تحسين المسافات بين العناصر */
+.breadcrumb-item {
+    padding: 5px 0;
+}
+
+    .breadcrumb-item:last-child {
+        color: #6c757d; /* اللون الرمادي الفاتح للعنصر الأخير */
+    }
